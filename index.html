@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Board — Licensing Checklist</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0a0b0f;
+    --surface: #12141a;
+    --border: #1e2130;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: #161822;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    background: rgba(0,229,255,0.05);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-left: auto;
+  }
+
+  /* Checklist Items */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: transparent;
+    transition: background 0.2s;
+  }
+
+  .item:hover {
+    border-color: rgba(0,229,255,0.2);
+    background: #1a1c28;
+  }
+
+  .item.checked {
+    border-color: rgba(16,185,129,0.25);
+    background: rgba(16,185,129,0.04);
+  }
+
+  .item.checked::before {
+    background: var(--success);
+  }
+
+  .item.warn::before { background: var(--warn); }
+  .item.danger::before { background: var(--danger); }
+
+  .checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: var(--surface);
+  }
+
+  .item.checked .checkbox {
+    background: var(--success);
+    border-color: var(--success);
+  }
+
+  .checkbox svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .item.checked .checkbox svg { opacity: 1; }
+
+  .item-content { flex: 1; }
+
+  .item-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e2e8f0;
+    margin-bottom: 3px;
+    transition: color 0.2s;
+  }
+
+  .item.checked .item-title {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .item-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .item-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .tag-critical { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .tag-important { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
+  .tag-standard { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.15); }
+  .tag-optional { background: rgba(100,116,139,0.15); color: var(--muted); border: 1px solid rgba(100,116,139,0.2); }
+
+  /* Color-coded section icons */
+  .ic-flutter { background: rgba(2,170,255,0.1); }
+  .ic-python { background: rgba(255,215,0,0.1); }
+  .ic-openai { background: rgba(16,185,129,0.1); }
+  .ic-google { background: rgba(66,133,244,0.1); }
+  .ic-unsplash { background: rgba(255,255,255,0.08); }
+  .ic-wiki { background: rgba(124,58,237,0.1); }
+  .ic-legal { background: rgba(239,68,68,0.1); }
+  .ic-deploy { background: rgba(251,146,60,0.1); }
+  .ic-india { background: rgba(255,138,0,0.1); }
+
+  /* Summary cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  @media (max-width: 600px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .summary-card .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .summary-card .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--accent);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 24px;
+  }
+  .print-btn:hover { background: rgba(0,229,255,0.2); }
+
+  @media print {
+    body { background: white; color: black; }
+    body::before { display: none; }
+    .print-btn { display: none; }
+    .item { border-color: #ccc; background: #f9f9f9; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">▸ Pre-Release Checklist</div>
+    <h1>Licensing & Compliance<br>Master Checklist</h1>
+    <p class="subtitle">Everything you need to verify before deploying your AI Smart Board app — top to bottom.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="num" id="total-count">0</div>
+      <div class="label">Total Tasks</div>
+    </div>
+    <div class="summary-card">
+      <div class="num" id="done-count" style="background: linear-gradient(135deg,#10b981,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">0</div>
+      <div class="label">Completed</div>
+    </div>
+    <div class="summary-card">
+      <div class="num" id="critical-count" style="background: linear-gradient(135deg,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">0</div>
+      <div class="label">Critical Remaining</div>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <span class="progress-label">OVERALL PROGRESS</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <span class="progress-count" id="progress-text">0 / 0</span>
+  </div>
+
+  <!-- ===================== SECTION 1: FLUTTER ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-flutter">🐦</div>
+      <div>
+        <div class="section-title">Flutter & Dart</div>
+      </div>
+      <span class="section-sub">FRONTEND SDK</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check Flutter SDK License (BSD 3-Clause)</div>
+          <div class="item-desc">Flutter is under BSD 3-Clause. You must include the copyright notice in your app's About/Licenses section. Flutter's showLicensePage() widget handles this automatically.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Audit all pub.dev packages with "flutter pub deps"</div>
+          <div class="item-desc">Run: flutter pub deps — then visit each package on pub.dev and check its license tab. Every package has its own license. Build a list of all of them.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Flag any GPL or AGPL packages in Flutter</div>
+          <div class="item-desc">GPL/AGPL packages can force your entire app to become open source. If any exist, replace them immediately with MIT/BSD/Apache alternatives.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Add License Page inside your Flutter App</div>
+          <div class="item-desc">Use Flutter's built-in: showLicensePage(context: context, applicationName: 'YourApp') — This is a legal requirement for all open-source components you use.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check platform-specific rules (Android / Windows / Linux)</div>
+          <div class="item-desc">Smart boards typically run Android or Windows. Verify your Flutter app follows platform store/deployment policies for your target OS. For sideloading (no store), you need your own signing certificate.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">App signing — create your keystore / signing certificate</div>
+          <div class="item-desc">For Android: generate a keystore file (keytool command). For Windows: use a code signing certificate. This proves the app is from your company and hasn't been tampered with.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 2: PYTHON ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-python">🐍</div>
+      <div><div class="section-title">Python Backend</div></div>
+      <span class="section-sub">BACKEND RUNTIME</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check Python PSF License</div>
+          <div class="item-desc">Python itself uses the PSF (Python Software Foundation) License — very permissive, allows commercial use. Just need attribution. You're safe here.</div>
+        </div>
+        <span class="item-tag tag-standard">STANDARD</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Run pip-licenses to audit ALL Python packages</div>
+          <div class="item-desc">Install and run: pip install pip-licenses → pip-licenses --format=table --with-urls — Export this as a CSV and review every single package license type.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Flag and replace any GPL/AGPL Python packages</div>
+          <div class="item-desc">AGPL is especially dangerous for backend servers — if you use an AGPL library in your Python server, you may be legally required to release your backend code. Check carefully.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check if any AI/ML models you use have non-commercial licenses</div>
+          <div class="item-desc">If you use HuggingFace models, LLaMA, Stable Diffusion, or similar — each model has its own license. Many are "non-commercial only". Verify every model you run on your backend.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Secure your Python backend (API keys not exposed)</div>
+          <div class="item-desc">Store all secrets (OpenAI keys, Google credentials) in environment variables or a secret manager — NEVER hardcode them. Use .env files locally, never commit to git.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Create a requirements.txt with pinned versions</div>
+          <div class="item-desc">Lock all dependency versions: pip freeze > requirements.txt — This ensures reproducible builds and protects you from surprise license changes in future package updates.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 3: OPENAI ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-openai">🤖</div>
+      <div><div class="section-title">OpenAI API</div></div>
+      <span class="section-sub">AI PROVIDER</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Read and accept OpenAI's Terms of Service</div>
+          <div class="item-desc">Visit: platform.openai.com/policies/terms — Commercial use IS allowed, but you must comply with their usage policies. Read every section before deploying.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Read OpenAI's Usage Policies (prohibited use cases)</div>
+          <div class="item-desc">OpenAI prohibits specific use cases (e.g., deceptive content, harmful content). Since this is a school/education smart board, verify your use case is explicitly allowed.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Understand OpenAI's data usage policy — opt out of training if needed</div>
+          <div class="item-desc">By default via the API, OpenAI does NOT use your data to train models. But confirm this in your account settings, especially if you're sending student/school data through the API.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check OpenAI branding/attribution requirements</div>
+          <div class="item-desc">If you display "Powered by AI" or reference the AI in UI, check if you need to disclose it's OpenAI. You cannot claim the AI output as "human-created" in a misleading way.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Set up rate limiting and cost controls on your OpenAI account</div>
+          <div class="item-desc">Set monthly spend limits in your OpenAI dashboard. Without limits, a bug or heavy usage can rack up unexpected costs. Also implement rate limiting in your backend code.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Rotate and protect your OpenAI API key</div>
+          <div class="item-desc">Never expose your OpenAI API key in your Flutter app or git repository. All OpenAI calls must go through your Python backend. Store the key server-side only.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 4: GOOGLE CLOUD ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-google">☁️</div>
+      <div><div class="section-title">Google Cloud Platform</div></div>
+      <span class="section-sub">CLOUD SERVICES</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Read Google Cloud Terms of Service and Acceptable Use Policy</div>
+          <div class="item-desc">Visit: cloud.google.com/terms — Review the AUP for prohibited use. Commercial use is allowed. Verify your specific services (Vision, Speech, Maps, etc.) have no extra restrictions.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check terms for each specific Google API you use</div>
+          <div class="item-desc">Each Google API (Vision, Speech-to-Text, Translate, Maps, Firebase, etc.) has additional service-specific terms. Read the "Additional Terms" for each one you use.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Review Google's Data Processing Agreement (DPA)</div>
+          <div class="item-desc">If you process any user data through Google Cloud (especially student data), you need to sign Google's DPA. This is required for GDPR compliance and good practice under India's DPDP Act.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check Google API branding/attribution requirements</div>
+          <div class="item-desc">Google Maps requires visible attribution. Google Vision API may require "Powered by Google" in certain uses. Check each API's branding guidelines specifically.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Set up GCP billing alerts and quotas</div>
+          <div class="item-desc">Set billing alerts at multiple thresholds (₹1000, ₹5000, ₹10000). Enable API quotas per service. An unexpected traffic spike or bug can cause massive unexpected bills.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Secure Google Cloud credentials — use service accounts properly</div>
+          <div class="item-desc">Use GCP Service Accounts with minimum required permissions. Never use your personal Google account credentials in code. Rotate service account keys regularly and store them securely.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 5: UNSPLASH ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-unsplash">🖼️</div>
+      <div><div class="section-title">Unsplash API</div></div>
+      <span class="section-sub">IMAGE PROVIDER</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Read Unsplash API Terms of Service carefully</div>
+          <div class="item-desc">Visit: unsplash.com/api-terms — Unsplash has specific rules for API usage. Free tier allows 50 requests/hour. For commercial/production apps with higher usage, you must apply for production access.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Apply for Unsplash Production Access before deploying</div>
+          <div class="item-desc">You MUST apply for and receive production approval from Unsplash before going live. Development apps are limited to 50 req/hour. Submit your app for review at: unsplash.com/developers</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Implement mandatory photographer attribution</div>
+          <div class="item-desc">Unsplash REQUIRES you to display the photographer's name and link back to their Unsplash profile for every image displayed. "Photo by [Name] on Unsplash" — this is non-negotiable in their ToS.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Use hotlinking (direct Unsplash CDN URLs) — do NOT download and re-host images</div>
+          <div class="item-desc">Unsplash API terms require you to link directly to their CDN URLs, not download and store images on your own server. Re-hosting Unsplash images violates their terms.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Implement download tracking (trigger download endpoint on download)</div>
+          <div class="item-desc">Unsplash ToS requires you to call their /photos/:id/download endpoint every time a user downloads or saves an image. This is required — not optional.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Confirm Unsplash images are not used for AI/ML training</div>
+          <div class="item-desc">Unsplash prohibits using their images to train machine learning or AI models. If your smart board app does any image-based AI training, you cannot use Unsplash images for that.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 6: WIKIPEDIA ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-wiki">📚</div>
+      <div><div class="section-title">Wikipedia / Wikimedia API</div></div>
+      <span class="section-sub">CONTENT PROVIDER</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Understand Wikipedia content is under CC BY-SA 4.0 license</div>
+          <div class="item-desc">All Wikipedia text is licensed under Creative Commons Attribution-ShareAlike 4.0. This means you can use it commercially BUT you must attribute Wikipedia AND if you modify it, your modified version must also be CC BY-SA.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Display Wikipedia attribution for all content shown</div>
+          <div class="item-desc">For every Wikipedia article or excerpt shown, you MUST display: "Source: Wikipedia, available under CC BY-SA 4.0" with a link to the original article. This is legally required.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Read the Wikimedia API Terms of Use and etiquette</div>
+          <div class="item-desc">Visit: foundation.wikimedia.org/wiki/Terms_of_Use — The API is free but has etiquette rules: add a User-Agent header identifying your app, cache responses to avoid hammering their servers, respect rate limits.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Set proper User-Agent header in Wikipedia API calls</div>
+          <div class="item-desc">Wikimedia requires a descriptive User-Agent: "YourAppName/1.0 (your@email.com)" — Requests without a user-agent may be blocked. This is their stated API requirement.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Implement caching for Wikipedia responses</div>
+          <div class="item-desc">Cache Wikipedia API responses locally to reduce requests. Wikimedia's policy asks developers to be respectful of their infrastructure. Implement at least a 24-hour cache for article content.</div>
+        </div>
+        <span class="item-tag tag-standard">STANDARD</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Note: Wikipedia images have SEPARATE licenses — check each image</div>
+          <div class="item-desc">Images ON Wikipedia pages are NOT automatically CC BY-SA. Each image has its own license (some are CC, some are fair use, some are restricted). If you display Wikipedia images, check each one individually on Wikimedia Commons.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===================== SECTION 7: YOUR OWN LICENSE ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-legal">⚖️</div>
+      <div><div class="section-title">Your Own Software License & Legal Docs</div></div>
+      <span class="section-sub">YOUR IP</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Draft your End User License Agreement (EULA)</div>
+          <div class="item-desc">This is the license your customers agree to when using your smart board software. It must cover: grant of license, restrictions, ownership, termination, warranty disclaimer, and liability limits. Hire a lawyer or use a reputable template.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Write a Privacy Policy</div>
+          <div class="item-desc">Required by law (India's DPDP Act 2023, and internationally). Must explain: what data you collect, why, how it's stored, who it's shared with, user rights, and contact information. This is legally mandatory.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Write Terms of Service / Terms of Use</div>
+          <div class="item-desc">Governs the relationship between you and your customers. Covers: acceptable use, payment terms, service availability, dispute resolution, and governing law (specify Indian law and jurisdiction).</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Create a Third-Party Notices / Open Source Attribution document</div>
+          <div class="item-desc">Bundle a document listing all open-source components, their licenses, and copyright notices. This fulfills MIT/BSD/Apache attribution requirements. Include this in the app's About section.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Decide your licensing model: Per-Device vs Subscription vs Site License</div>
+          <div class="item-desc">Per-device: customer pays per smart board. Subscription: annual/monthly fee per device. Site license: one fee for all boards in a school/institution. Each has different contract terms and enforcement needs.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Implement a license key / activation system in the app</div>
+          <div class="item-desc">Technically enforce your license: generate unique keys per purchase, validate against your backend on first run, tie the license to device ID or hardware fingerprint, and handle offline grace periods.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 8: INDIA LEGAL ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-india">🇮🇳</div>
+      <div><div class="section-title">India-Specific Legal Requirements</div></div>
+      <span class="section-sub">LOCAL COMPLIANCE</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Register software copyright at India's Copyright Office</div>
+          <div class="item-desc">Visit: copyright.gov.in — Copyright exists automatically, but registration gives you a certificate that's powerful evidence in court. Cost is very low (₹500–2000). File Form XIV for software.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Comply with India's DPDP Act 2023 (Digital Personal Data Protection)</div>
+          <div class="item-desc">If your app collects ANY personal data from users (names, usage data, student info), the DPDP Act applies. You need: user consent before data collection, a privacy policy in Hindi + English, data deletion mechanism.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Consider filing a Trademark for your smart board software name/logo</div>
+          <div class="item-desc">Register your product name and logo at: ipindia.gov.in — Trademark gives you exclusive rights to your brand name in India. Apply under Class 9 (software) and Class 42 (software services).</div>
+        </div>
+        <span class="item-tag tag-standard">STANDARD</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Ensure compliance with IT Act 2000 and IT (Amendment) Act 2008</div>
+          <div class="item-desc">India's IT Act governs electronic contracts, data protection, and cybercrime. Your software license agreement is an electronic contract under this Act. Ensure your EULA is valid under Indian contract law.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Check GST implications for software licensing in India</div>
+          <div class="item-desc">Software licenses attract 18% GST in India. If your annual turnover exceeds ₹20 lakhs (₹10 lakhs for some states), GST registration is mandatory. Consult a CA for correct HSN/SAC code for software.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SECTION 9: DEPLOYMENT ===================== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon ic-deploy">🚀</div>
+      <div><div class="section-title">Deployment & Security Checklist</div></div>
+      <span class="section-sub">GO-LIVE</span>
+    </div>
+    <div class="checklist">
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">All API keys stored securely — none hardcoded or in the Flutter app</div>
+          <div class="item-desc">Final check: search your entire Flutter codebase for any API keys. All keys (OpenAI, Google Cloud, Unsplash) must be server-side only in your Python backend, accessed via environment variables.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">HTTPS enforced for all backend API communications</div>
+          <div class="item-desc">All communication between your Flutter app and Python backend must use HTTPS (TLS 1.2+). Never allow plain HTTP in production. Get an SSL certificate (free via Let's Encrypt or from your hosting provider).</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Version number set and build process documented</div>
+          <div class="item-desc">Set a proper version number in your pubspec.yaml (e.g., 1.0.0+1). Document your build and release process. Version tracking is important for license key management and update delivery.</div>
+        </div>
+        <span class="item-tag tag-standard">STANDARD</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Legal documents (EULA, Privacy Policy) shown to user at first launch</div>
+          <div class="item-desc">On first app launch, display your EULA and Privacy Policy and require explicit acceptance before the app can be used. Store the acceptance timestamp and version. This creates a legally binding agreement.</div>
+        </div>
+        <span class="item-tag tag-critical">CRITICAL</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Implement error logging / crash reporting (non-personally-identifiable)</div>
+          <div class="item-desc">Use a tool like Sentry or Firebase Crashlytics. Ensure crash reports do NOT contain personal data (student names, emails). Reference this in your privacy policy if you collect any diagnostic data.</div>
+        </div>
+        <span class="item-tag tag-standard">STANDARD</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Test the full app on the actual target smart board hardware</div>
+          <div class="item-desc">Before release, test on the exact smart board models you'll ship. Verify touch input, screen resolution, performance, offline behavior (for API downtime), and all licensed third-party features work correctly.</div>
+        </div>
+        <span class="item-tag tag-important">IMPORTANT</span>
+      </div>
+      <div class="item" onclick="toggle(this)">
+        <div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="item-content">
+          <div class="item-title">Prepare a software update/patch delivery mechanism</div>
+          <div class="item-desc">Plan how you'll push updates to deployed smart boards. Options: auto-update on startup, MDM (Mobile Device Management) for fleet management, or manual update installer. This affects your license terms too.</div>
+        </div>
+        <span class="item-tag tag-optional">OPTIONAL</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Print Button -->
+  <div style="text-align: center;">
+    <button class="print-btn" onclick="window.print()">
+      🖨️ Print / Save as PDF
+    </button>
+  </div>
+
+  <div class="footer">
+    AI SMART BOARD CO. — PRE-RELEASE COMPLIANCE CHECKLIST<br>
+    <span style="color: rgba(100,116,139,0.5); margin-top: 6px; display: block;">Review with a qualified lawyer before final deployment</span>
+  </div>
+
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.item');
+    const checked = document.querySelectorAll('.item.checked');
+    const criticalRemaining = document.querySelectorAll('.item:not(.checked) .tag-critical').length;
+
+    const total = all.length;
+    const done = checked.length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('total-count').textContent = total;
+    document.getElementById('done-count').textContent = done;
+    document.getElementById('critical-count').textContent = criticalRemaining;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = done + ' / ' + total;
+  }
+
+  // Init
+  updateProgress();
+</script>
+</body>
+</html>
